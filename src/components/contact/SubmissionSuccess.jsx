@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Confirmation view rendered after a successful simulated inquiry submission.
+ * Confirmation view rendered after a successful inquiry submission.
  */
 export default function SubmissionSuccess({ data, onReset }) {
   const companyMeta = [data.contact.companyName, data.contact.industry]
@@ -92,7 +92,6 @@ export default function SubmissionSuccess({ data, onReset }) {
             </h1>
             <p className="max-w-[520px] text-base leading-[1.65] text-gray-600">
               Thank you, <strong className="text-gray-900">{data.contact.fullName}</strong>.
-             
             </p>
           </div>
 

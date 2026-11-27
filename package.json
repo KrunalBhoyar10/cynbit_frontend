@@ -8,7 +8,6 @@
     "react-scripts": "^5.0.1"
   },
   "scripts": {
-    "dev": "vite dev",
     "start": "react-scripts start",
     "build": "react-scripts build"
   },
