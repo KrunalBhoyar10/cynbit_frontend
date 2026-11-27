@@ -154,13 +154,6 @@ function TextareaField({ name, label, placeholder, value, onChange, error, requi
   );
 }
 
-/**
- * Smart Project Inquiry Form — wired to the Express.js backend.
- *
- * Props:
- *   onSubmit(payload, setSubmitting) — called after client-side validation passes.
- *   ContactPage handles the actual fetch call and toggles setSubmitting on error.
- */
 export default function InquiryForm({ onSubmit }) {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState({});
@@ -211,7 +204,6 @@ export default function InquiryForm({ onSubmit }) {
     };
 
     setIsSubmitting(true);
-    // Pass setIsSubmitting so ContactPage can re-enable the button on API error
     onSubmit(payload, setIsSubmitting);
   };
 

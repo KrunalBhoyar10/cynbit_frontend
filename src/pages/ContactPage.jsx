@@ -6,26 +6,26 @@ import SpecializedPortals from "../components/contact/SpecializedPortals";
 import FAQ from "../components/contact/FAQ";
 import FinalCTA from "../components/contact/FinalCTA";
 import SubmissionSuccess from "../components/contact/SubmissionSuccess";
-
-// Backend API URL — Express is running on port 5001
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
+import API_URL from "../config/api";
 
 export default function ContactPage() {
   const [submittedData, setSubmittedData] = useState(null);
   const [submissionError, setSubmissionError] = useState("");
 
-  /**
-   * Called by InquiryForm after client-side validation passes.
-   * Sends the nested payload to the Express backend and handles the response.
-   *
-   * @param {object} formPayload - { service, timeline, project: {...}, contact: {...} }
-   * @param {Function} setSubmitting - re-enables the submit button on error
-   */
   const handleSubmit = async (formPayload, setSubmitting) => {
     setSubmissionError("");
 
+    if (!API_URL) {
+      setSubmissionError(
+        "Backend API URL is not configured. Please set REACT_APP_API_URL in your .env file."
+      );
+      setSubmitting(false);
+      document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
     try {
-      const response = await fetch(`${API_BASE_URL}/api/inquiries`, {
+      const response = await fetch(`${API_URL}/api/inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formPayload),
@@ -56,7 +56,6 @@ export default function ContactPage() {
         return;
       }
 
-      // Success — show the success screen only after backend confirms success
       setSubmittedData({
         ...formPayload,
         serverMessage: result?.message,
@@ -65,9 +64,8 @@ export default function ContactPage() {
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      // Network error — backend not running or unreachable
       setSubmissionError(
-        "Submission failed: unable to reach the server on port 5001. Please try again."
+        "Submission failed: unable to reach the server. Please try again."
       );
       setSubmitting(false);
       document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -90,7 +88,6 @@ export default function ContactPage() {
             <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-5 lg:px-7">
               <div className="grid grid-cols-1 items-stretch gap-11 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-9 xl:gap-14">
                 <div className="min-w-0">
-                  {/* Server error banner — shown only when backend returns an error */}
                   {submissionError && (
                     <div
                       role="alert"

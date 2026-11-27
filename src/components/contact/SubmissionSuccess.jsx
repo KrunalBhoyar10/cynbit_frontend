@@ -1,8 +1,5 @@
 import React from 'react';
 
-/**
- * Confirmation view rendered after a successful inquiry submission.
- */
 export default function SubmissionSuccess({ data, onReset }) {
   const companyMeta = [data.contact.companyName, data.contact.industry]
     .filter(Boolean)
